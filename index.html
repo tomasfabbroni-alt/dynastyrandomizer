@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Game Randomizer</title>
+</head>
+<body>
+
+    <h1>Game Randomizer</h1>
+
+    <button onclick="roll(1,50)">1-50</button>
+    <button onclick="roll(1,8)">1-8</button>
+    <button onclick="roll(1,10)">1-10</button>
+    <button onclick="roll(15,20)">15-20</button>
+    <button onclick="roll(16,20)">16-20</button>
+    <button onclick="roll(20,30)">20-30</button>
+    <button onclick="roll(15,30)">15-30</button>
+    <button onclick="roll(15,35)">15-35</button>
+
+    <hr>
+
+    <h2>Last Roll</h2>
+
+    <p><strong>Range:</strong> <span id="range">None</span></p>
+    <p><strong>Result:</strong> <span id="result">-</span></p>
+    <p><strong>Roll #:</strong> <span id="counter">0</span></p>
+
+    <script>
+        let rollCounter = 0;
+
+        function roll(min, max) {
+            const result =
+                Math.floor(Math.random() * (max - min + 1)) + min;
+
+            rollCounter++;
+
+            document.getElementById("range").textContent =
+                `${min}-${max}`;
+
+            document.getElementById("result").textContent =
+                result;
+
+            document.getElementById("counter").textContent =
+                rollCounter;
+        }
+    </script>
+
+</body>
+</html>
